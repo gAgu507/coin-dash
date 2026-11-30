@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://b3itjc8ab551m"]
+
+[ext_resource type="Script" uid="uid://cwniryntjwvqn" path="res://scripts/powerup.gd" id="1_p07fg"]
+[ext_resource type="Texture2D" uid="uid://djibvefi15tw" path="res://assets/pow/pow-frame-1.png" id="2_4xhbu"]
+[ext_resource type="Texture2D" uid="uid://cu47y025ikcri" path="res://assets/pow/pow-frame-2.png" id="3_l6tfm"]
+[ext_resource type="Texture2D" uid="uid://bngb2ufyqb4tg" path="res://assets/pow/pow-frame-3.png" id="4_uquk5"]
+[ext_resource type="Texture2D" uid="uid://ctbdcs7qjuj1x" path="res://assets/pow/pow-frame-4.png" id="5_r0bl7"]
+[ext_resource type="Texture2D" uid="uid://ykf7w67jwr1s" path="res://assets/pow/pow-frame-5.png" id="6_1ktvp"]
+[ext_resource type="Texture2D" uid="uid://b0ayd0c1osyd4" path="res://assets/pow/pow-frame-6.png" id="7_padj2"]
+[ext_resource type="Texture2D" uid="uid://cpulbxe6q6d4n" path="res://assets/pow/pow-frame-7.png" id="8_74x6l"]
+[ext_resource type="Texture2D" uid="uid://b6aaxsv8357an" path="res://assets/pow/pow-frame-8.png" id="9_x0epd"]
+[ext_resource type="Texture2D" uid="uid://d0n74hedlxweu" path="res://assets/pow/pow-frame-9.png" id="10_a1vv6"]
+[ext_resource type="Texture2D" uid="uid://c7orb0yq0wtr3" path="res://assets/pow/pow-frame-10.png" id="11_y56lx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_urp6f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_4xhbu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_l6tfm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_uquk5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_r0bl7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1ktvp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_padj2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_74x6l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_x0epd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_a1vv6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_y56lx")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_431c2"]
+radius = 20.22375
+
+[node name="Powerup" type="Area2D" unique_id=1028012340 groups=["powerups"]]
+script = ExtResource("1_p07fg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=916588726]
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_urp6f")
+frame = 7
+frame_progress = 0.7185917
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=251473117]
+shape = SubResource("CircleShape2D_431c2")
+
+[node name="Lifetime" type="Timer" parent="." unique_id=2046940042]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Lifetime" to="." method="_on_lifetime_timeout"]

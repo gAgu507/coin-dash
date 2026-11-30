@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://gsul753hyuaw"]
+
+[ext_resource type="FontFile" uid="uid://c2svj1p0j6qcx" path="res://assets/Kenney Bold.ttf" id="1_ahhtf"]
+[ext_resource type="Script" uid="uid://0i4fqlhxp882" path="res://scripts/hud.gd" id="1_oo0fn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1tp2c"]
+font = ExtResource("1_ahhtf")
+font_size = 48
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.7647059)
+shadow_offset = Vector2(5, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=1599118900]
+script = ExtResource("1_oo0fn")
+
+[node name="Message" type="Label" parent="." unique_id=195359327]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Coin Dash!"
+label_settings = SubResource("LabelSettings_1tp2c")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=162554813]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="Score" type="Label" parent="MarginContainer" unique_id=775722770]
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LabelSettings_1tp2c")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Time" type="Label" parent="MarginContainer" unique_id=1324738952]
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LabelSettings_1tp2c")
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1291026457]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartButton" type="Button" parent="." unique_id=915461433]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -80.0
+offset_right = 124.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_ahhtf")
+theme_override_font_sizes/font_size = 48
+text = "Start"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
