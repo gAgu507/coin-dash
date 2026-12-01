@@ -3,6 +3,7 @@ extends Node
 @export var coin_scene : PackedScene
 @export var playtime = 30
 @export var powerup_scene : PackedScene
+@export var obstacle_scene : PackedScene
 
 var level = 1
 var score = 0
@@ -26,6 +27,7 @@ func new_game():
 	$Player.show()
 	$GameTimer.start()
 	spawn_coins()
+	spawn_obstacles()
 	$HUD.update_score(score)
 	$HUD.update_timer(time_left)
 
@@ -35,6 +37,7 @@ func _process(delta: float) -> void:
 		level += 1
 		time_left += 5
 		spawn_coins()
+		spawn_obstacles()
 		$PowerupTimer.wait_time = randf_range(5, 10)
 		$PowerupTimer.start()
 
@@ -48,6 +51,11 @@ func spawn_coins():
 		c.position = Vector2(randi_range(0, screensize.x), randi_range(0, screensize.y))
 	$LevelSound.play()
 
+func spawn_obstacles():
+	var o = obstacle_scene.instantiate()
+	add_child(o)
+	# o.screensize = screensize
+	o.position = Vector2(randi_range(0, screensize.x), randi_range(0, screensize.y))
 
 func _on_game_timer_timeout() -> void:
 	time_left -= 1
@@ -76,6 +84,7 @@ func game_over():
 	playing = false
 	$GameTimer.stop()
 	get_tree().call_group("coins", "queue_free")
+	get_tree().call_group("obstacles", "queue_free")
 	$HUD.show_game_over()
 	$Player.die()
 	$EndSound.play()

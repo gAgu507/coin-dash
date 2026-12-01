@@ -10,11 +10,13 @@
 [ext_resource type="AudioStream" uid="uid://b84g8xy4a6l2n" path="res://assets/audio/Level.wav" id="7_85g3d"]
 [ext_resource type="AudioStream" uid="uid://58xoc7abpg5l" path="res://assets/audio/EndSound.wav" id="8_choun"]
 [ext_resource type="AudioStream" uid="uid://b6oh8jy5ee7br" path="res://assets/audio/Powerup.wav" id="9_85g3d"]
+[ext_resource type="PackedScene" uid="uid://bgx7yx21b75p6" path="res://scenes/cactus.tscn" id="11_ya4ey"]
 
 [node name="Main" type="Node" unique_id=619134747]
 script = ExtResource("1_sugp2")
 coin_scene = ExtResource("2_jyhfs")
 powerup_scene = ExtResource("3_choun")
+obstacle_scene = ExtResource("11_ya4ey")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1930956929]
 anchors_preset = 15
